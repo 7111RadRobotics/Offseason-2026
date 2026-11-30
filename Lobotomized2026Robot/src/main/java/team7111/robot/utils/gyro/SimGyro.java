@@ -75,11 +75,7 @@ public class SimGyro implements GenericGyro {
         throw new UnsupportedOperationException("Unimplemented method 'invertRoll'");
     }
 
-    @Override
-    public void configure() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'configure'");
-    }
+ 
 
     
     

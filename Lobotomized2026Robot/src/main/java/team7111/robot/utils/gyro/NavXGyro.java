@@ -101,8 +101,5 @@ public class NavXGyro implements GenericGyro{
         return unlimitedValue;
     }
 
-    public void configure() {
-        System.out.print("This gyro has no config");
-    }
 
 }

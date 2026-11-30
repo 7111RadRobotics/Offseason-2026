@@ -98,12 +98,11 @@ public class Swerve extends SubsystemBase {
         };
 
         gyro = RobotBase.isReal()
-            ? new NavXGyro()
+            ? new PigeonGyro(SwerveConstants.gyroId)
             : new SimSwerveGyro(this::getStates, SwerveConstants.kinematics);
         gyro.invertYaw(true);
         zeroGyro();
 
-        gyro.configure();
 
 
         pathMaster = new PathMaster(this::getPose, () -> getYaw());

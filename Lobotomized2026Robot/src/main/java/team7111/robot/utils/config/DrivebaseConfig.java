@@ -50,7 +50,7 @@ public class DrivebaseConfig {
      */
     public static DrivebaseConfig getSoundWave(boolean isSim){
 
-        int gyroId;
+        int gyroId = 0;
 
         double width = Units.inchesToMeters(28);
         double length = Units.inchesToMeters(28);
@@ -236,7 +236,7 @@ public class DrivebaseConfig {
     }
     
     public static DrivebaseConfig getWhiplash(boolean isSim) {
-        int gyroId;
+        int gyroId = 0;
 
         double width = Units.inchesToMeters(20);
         double length = Units.inchesToMeters(20);
@@ -341,7 +341,7 @@ public class DrivebaseConfig {
     }
 
     public static DrivebaseConfig getBoxChassis(boolean isSim){
-        int gyroId;
+        int gyroId = 0;
 
         double width = Units.inchesToMeters(23);
         double length = Units.inchesToMeters(24.5);

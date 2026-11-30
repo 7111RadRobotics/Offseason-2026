@@ -1,5 +1,6 @@
 package team7111.robot.utils.gyro;
 
+import com.ctre.phoenix6.configs.MountPoseConfigs;
 import com.ctre.phoenix6.configs.Pigeon2Configuration;
 import com.ctre.phoenix6.hardware.Pigeon2;
 
@@ -24,6 +25,21 @@ public class PigeonGyro implements GenericGyro {
 
     public PigeonGyro(int id) {
         gyro = new Pigeon2(id);
+    }
+
+    public PigeonGyro(int id, Rotation3d offsets) {
+
+        gyro = new Pigeon2(id);
+        
+        yawOffset = Rotation2d.fromRadians(offsets.getZ());
+        rollOffset = Rotation2d.fromRadians(offsets.getX());
+        pitchOffset = Rotation2d.fromRadians(offsets.getY());
+
+        config.MountPose.MountPosePitch = pitchOffset.getDegrees();
+        config.MountPose.MountPoseRoll = rollOffset.getDegrees();
+        config.MountPose.MountPoseYaw = yawOffset.getDegrees();
+
+        
     }
 
     public PigeonGyro(int id, String canbus) {
@@ -110,12 +126,5 @@ public class PigeonGyro implements GenericGyro {
         return unlimitedValue;
     }
 
-    public void configure() {
-        config.MountPose.MountPosePitch = pitchOffset.getDegrees();
-        config.MountPose.MountPoseRoll = rollOffset.getDegrees();
-        config.MountPose.MountPoseYaw = yawOffset.getDegrees();
-
-        gyro.getConfigurator().apply(config);
-
-    }
+    
 }
