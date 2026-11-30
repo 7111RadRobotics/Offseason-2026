@@ -28,9 +28,11 @@ import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.drive.RobotDriveBase;
 import team7111.lib.pathfinding.*;
+import team7111.robot.Constants;
 import team7111.robot.Constants.SwerveConstants;
 import team7111.robot.utils.SwerveModule;
 import team7111.robot.utils.gyro.NavXGyro;
+import team7111.robot.utils.gyro.PigeonGyro;
 import team7111.robot.utils.gyro.SimSwerveGyro;
 import team7111.robot.utils.gyro.GenericGyro;
 
@@ -96,10 +98,11 @@ public class Swerve extends SubsystemBase {
         };
 
         gyro = RobotBase.isReal()
-            ? new NavXGyro()
+            ? new PigeonGyro(SwerveConstants.gyroId)
             : new SimSwerveGyro(this::getStates, SwerveConstants.kinematics);
         gyro.invertYaw(true);
         zeroGyro();
+
 
 
         pathMaster = new PathMaster(this::getPose, () -> getYaw());
@@ -124,15 +127,14 @@ public class Swerve extends SubsystemBase {
 
         //Velocity kinematics object
         kinematics = SwerveConstants.kinematics;
-        //new SwerveDriveKinematics(modules[0].getOffset(),
-        //                                        modules[0].getOffset(),
-        //                                        modules[0].getOffset(),
-        //                                        modules[0].getOffset());
+        
+        
     }
 
     @Override 
     public void periodic() {
 
+        
         SmartDashboard.putNumber("Snap angle", snapAngleSetpoint);
 
         SmartDashboard.putNumber("Rotation", getYaw().getDegrees());

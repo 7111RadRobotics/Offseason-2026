@@ -35,6 +35,8 @@ public class Constants {
 
     /** All swerve constants. */
     public static class SwerveConstants {
+
+        
         /** Contains robot-specific drivebase constants */
         public static final DrivebaseConfig drivebaseConfig = DrivebaseConfig.getBoxChassis(RobotBase.isSimulation());
         
@@ -43,6 +45,8 @@ public class Constants {
         public static final double wheelBaseLength = drivebaseConfig.length; // Length of the drivetrain measured from the middle of the wheels.
         public static final double wheelDiameter = drivebaseConfig.wheelDiameter;
         public static final double wheelCircumference = wheelDiameter * Math.PI;
+
+        public static final int gyroId = drivebaseConfig.gyroId;
 
         public static final SwerveDriveKinematics kinematics = new SwerveDriveKinematics(
             new Translation2d(wheelBaseLength / 2.0, wheelBaseWidth / 2.0),

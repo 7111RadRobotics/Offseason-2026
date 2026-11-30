@@ -21,6 +21,7 @@ public interface GenericGyro {
 
     public void setRotation3d(Rotation3d value);
 
+
     /**
      * Sets the positive direction of the gyro
      * @param isInverted The inverted value with false being CCW+ and true being CW+
