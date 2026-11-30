@@ -245,7 +245,7 @@ public class Swerve extends SubsystemBase {
         if(Math.abs(hypot) > 1){
             hypot = 1;
         }
-        hypot = Math.pow(hypot, 3);
+        hypot = Math.pow(hypot, 5);
         double theta = Math.atan2(forwardBack, leftRight);
 
         forwardBack = hypot * Math.sin(theta);
@@ -253,6 +253,7 @@ public class Swerve extends SubsystemBase {
         // Converting to m/s
         forwardBack *= SwerveConstants.maxDriveVelocity;
         leftRight *= SwerveConstants.maxDriveVelocity;
+        
         if(isAngleJoystick)
             rotation *= SwerveConstants.maxAngularVelocity;
 
@@ -261,6 +262,8 @@ public class Swerve extends SubsystemBase {
             ? ChassisSpeeds.fromFieldRelativeSpeeds(forwardBack, leftRight, rotation, getYaw())
             : new ChassisSpeeds(forwardBack, leftRight, rotation);
         
+        SmartDashboard.putNumber("xSpeed", chassisSpeeds.vxMetersPerSecond);
+        SmartDashboard.putNumber("ySpeed", chassisSpeeds.vyMetersPerSecond);
         if(DriverStation.isFMSAttached()){
             if(DriverStation.getAlliance().isPresent()){
                 if(DriverStation.getAlliance().get().equals(Alliance.Red)){
@@ -326,8 +329,8 @@ public class Swerve extends SubsystemBase {
         SwerveDriveKinematics.desaturateWheelSpeeds(states, SwerveConstants.maxDriveVelocity);
         this.states = states;
         for (int i = 0; i < modules.length; i++) {
-            states[i].optimize(states[i].angle);
-            states[i].cosineScale(states[i].angle);
+            states[i].optimize(modules[i].getAngle());
+            states[i].cosineScale(modules[i].getAngle());
             modules[i].setState(states[modules[i].moduleNumber], isOpenLoop);
         }
     }

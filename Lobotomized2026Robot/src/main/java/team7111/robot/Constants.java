@@ -31,27 +31,12 @@ public class Constants {
 
     public static class MechanismConstants {
         
-        public static final double maxHoodPos = 32;
-        public static final double minHoodPos = 8;
-        public static final double maxHoodTraj = 90.0 - minHoodPos; // 82 //83
-        public static final double minHoodTraj = 90.0 - maxHoodPos; // 58 60 //59.038
-
-        public static final int shooterID = 16;
-        public static final int shooterFollowerID = 17;
-        public static final int shooterHoodID = 18;
-
-        public static final int spindexerID = 14;
-        public static final int shooterIndexerID = 15;
-        
-        public static final int intakePivotID = 12;
-        public static final int intakeWheelsID = 10;
-        public static final int intakeWheelsFollowerID = 11;
     }
 
     /** All swerve constants. */
     public static class SwerveConstants {
         /** Contains robot-specific drivebase constants */
-        public static final DrivebaseConfig drivebaseConfig = DrivebaseConfig.getWhiplash(RobotBase.isSimulation());
+        public static final DrivebaseConfig drivebaseConfig = DrivebaseConfig.getBoxChassis(RobotBase.isSimulation());
         
         /** Constants that apply to the whole drive train. */
         public static final double wheelBaseWidth = drivebaseConfig.width; // Width of the drivetrain measured from the middle of the wheels.
@@ -77,8 +62,8 @@ public class Constants {
         public static final double closedLoopRamp = 0.0;
         
         /** Swerve constraints. */
-        public static final double maxDriveVelocity = 4.0;
-        public static final double maxAngularVelocity = 5.5;
+        public static final double maxDriveVelocity = 0.5;
+        public static final double maxAngularVelocity = 1.0;
         public static final double sensitivity = 1;
 
         /** 
@@ -99,8 +84,8 @@ d         * Module specific constants.c
         public static final boolean angleInversion = mod0Constants.angleMotor.Inverted;
 
         /** Idle modes */
-        public static final boolean driveBreakMode = mod0Constants.driveMotor.isBrakeMode;
-        public static final boolean angleBreakMode = mod0Constants.angleMotor.isBrakeMode;
+        public static final boolean driveBrakeMode = mod0Constants.driveMotor.isBrakeMode;
+        public static final boolean angleBrakeMode = mod0Constants.angleMotor.isBrakeMode;
 
         /** PID Controllers */
         public static final PIDController drivePID = mod0Constants.driveMotor.pid;

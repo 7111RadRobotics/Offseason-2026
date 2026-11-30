@@ -3,6 +3,7 @@ package team7111.robot.utils.config;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
+import com.revrobotics.spark.config.FeedForwardConfig;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 
@@ -43,6 +44,7 @@ public class SwerveMotorConfig {
     public SparkMaxConfig getSparkMaxConfig() {
         SparkMaxConfig sparkMaxConfig = new SparkMaxConfig();
         sparkMaxConfig.closedLoopRampRate(0);
+        sparkMaxConfig.smartCurrentLimit(currentLimit);
         
         //sparkMaxConfig.absoluteEncoder.positionConversionFactor(gearRatio);
         //sparkMaxConfig.encoder.positionConversionFactor(gearRatio);
@@ -54,11 +56,9 @@ public class SwerveMotorConfig {
         }
             
 
-        sparkMaxConfig.inverted(Inverted)
-            .smartCurrentLimit(currentLimit);
+        sparkMaxConfig.inverted(Inverted);
 
-        sparkMaxConfig.closedLoop.pid(pid.getP(), pid.getI(), pid.getD())
-            .velocityFF(ff.getKv());
+        sparkMaxConfig.closedLoop.pid(pid.getP(), pid.getI(), pid.getD()).feedForward.sva(ff.getKs(), ff.getKv(), ff.getKa());
 
 
         return sparkMaxConfig;
