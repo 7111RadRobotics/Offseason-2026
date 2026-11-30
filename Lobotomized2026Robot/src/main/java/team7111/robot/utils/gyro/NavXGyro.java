@@ -36,7 +36,7 @@ public class NavXGyro implements GenericGyro{
         return Rotation2d.fromRadians(gyroValues.getX());
     }
 
-    @Override
+    
     public Rotation3d getRotation3d() {
         return gyroValues;
     }
@@ -99,6 +99,10 @@ public class NavXGyro implements GenericGyro{
             unlimitedValue = 180 + (unlimitedValue % -180);
         }
         return unlimitedValue;
+    }
+
+    public void configure() {
+        System.out.print("This gyro has no config");
     }
 
 }

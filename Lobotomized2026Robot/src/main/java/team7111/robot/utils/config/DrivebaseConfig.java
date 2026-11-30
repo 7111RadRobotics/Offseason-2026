@@ -19,6 +19,8 @@ import team7111.robot.utils.swervemodules.TalonFXSwerveModule;
 import team7111.robot.utils.swervemodules.CombinedSwerveModule;
 
 public class DrivebaseConfig {
+
+    public int gyroId;
     
     public GenericSwerveModule[] moduleTypes;
     public SwerveModuleConfig[] moduleConstants;
@@ -47,6 +49,8 @@ public class DrivebaseConfig {
      * Hi simon :)
      */
     public static DrivebaseConfig getSoundWave(boolean isSim){
+
+        int gyroId;
 
         double width = Units.inchesToMeters(28);
         double length = Units.inchesToMeters(28);
@@ -137,6 +141,9 @@ public class DrivebaseConfig {
         return new DrivebaseConfig(moduleTypes, moduleConstants, width, length, wheelDiameter, 90);
     }
     public static DrivebaseConfig getStormSurge(boolean isSim){
+
+        int gyroId = 0;
+
         double width = Units.inchesToMeters(21.25);
         double length = Units.inchesToMeters(23.25);
         double wheelDiameter = Units.inchesToMeters(3.75);
@@ -229,6 +236,8 @@ public class DrivebaseConfig {
     }
     
     public static DrivebaseConfig getWhiplash(boolean isSim) {
+        int gyroId;
+
         double width = Units.inchesToMeters(20);
         double length = Units.inchesToMeters(20);
         double wheelDiameter = Units.inchesToMeters(4.25);
@@ -332,6 +341,7 @@ public class DrivebaseConfig {
     }
 
     public static DrivebaseConfig getBoxChassis(boolean isSim){
+        int gyroId;
 
         double width = Units.inchesToMeters(23);
         double length = Units.inchesToMeters(24.5);
