@@ -65,7 +65,7 @@ public class Robot extends TimedRobot {
            
             System.out.println("Current State = " + state.toString());
             if (timeDelay(5)) {
-              state = state.State2;
+              state = State.State2;
             }
             break;
           case State2:
