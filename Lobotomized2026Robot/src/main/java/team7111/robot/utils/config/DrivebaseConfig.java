@@ -30,8 +30,8 @@ public class DrivebaseConfig {
     public SwerveMotorConfig swerveMotorConfig;
     public double gyroOffsetDegrees;
 
-    public static double swervemoduleDistXOffset = Units.inchesToMeters(3); //X distance from the edge of the swerve base to where the swerve module wheel is
-    public static double swervemoduleDistYOffset = Units.inchesToMeters(3); //Y distance from the edge of the swerve base to where the swerve module wheel is
+    public static double swervemoduleDistXOffset = Units.inchesToMeters(3.5); //X distance from the edge of the swerve base to where the swerve module wheel is
+    public static double swervemoduleDistYOffset = Units.inchesToMeters(3.5); //Y distance from the edge of the swerve base to where the swerve module wheel is
 
     public DrivebaseConfig(
         GenericSwerveModule[] moduleTypes, SwerveModuleConfig[] moduleConstants, 
@@ -43,6 +43,101 @@ public class DrivebaseConfig {
         this.length = length;
         this.wheelDiameter = wheelDiameter;
         this.gyroOffsetDegrees = gyroOffsetDegrees;
+    }
+
+    public static DrivebaseConfig getX2C(boolean isSim){
+
+        int gyroId = 0;
+
+        double width = Units.inchesToMeters(29);
+        double length = Units.inchesToMeters(28);
+        double wheelDiameter = Units.inchesToMeters(2);
+
+        double driveGearing = 5.68;
+        double angleGearing = 6.82;
+        double driveMOI = 0.25;
+        double angleMOI = 0.001;
+        int driveCurrentLimit = 80;
+        int angleCurrentLimit = 40;
+        boolean driveInversion = false;
+        boolean angleInversion = true;
+        boolean driveBrakeMode = true;
+        boolean angleBrakeMode = false;
+        PIDController drivePID = new PIDController(0.1, 0.0, 0.0);
+        PIDController anglePID = new PIDController(50, 0.0, 0.0);
+        SimpleMotorFeedforward driveFF = new SimpleMotorFeedforward(0.001, 0.0);
+        SimpleMotorFeedforward angleFF = new SimpleMotorFeedforward(0.001, 0.0);
+        SwerveMotorConfig driveMotorConfig = new SwerveMotorConfig(DCMotor.getKrakenX60(1), driveInversion, driveBrakeMode, driveGearing, driveMOI, driveCurrentLimit, drivePID, driveFF);
+        SwerveMotorConfig angleMotorConfig = new SwerveMotorConfig(DCMotor.getKrakenX60(1), angleInversion, angleBrakeMode, angleGearing, angleMOI, angleCurrentLimit, anglePID, angleFF);
+        CANcoderConfiguration encoderConfig = new CANcoderConfiguration().withMagnetSensor(
+            new MagnetSensorConfigs().withSensorDirection(SensorDirectionValue.CounterClockwise_Positive)
+            .withAbsoluteSensorDiscontinuityPoint(0.5));
+
+        double canCoder0Offset = isSim 
+            ? 0
+            : 0;
+        double canCoder1Offset = isSim 
+            ? 0
+            : 0;
+        double canCoder2Offset = isSim 
+            ? 0
+            : 0;
+        double canCoder3Offset = isSim 
+            ? 0
+            : 0;
+
+        SwerveModuleConfig[] moduleConstants = new SwerveModuleConfig[]{
+
+            //Front left
+            new SwerveModuleConfig(
+                new SwerveMotorConfig(0, driveMotorConfig),
+                new SwerveMotorConfig(1, angleMotorConfig),
+                new CTREEncoder(0, encoderConfig), canCoder1Offset, wheelDiameter * Math.PI,
+                new Translation2d(length/2 - swervemoduleDistXOffset, -width/2 - swervemoduleDistYOffset)),
+
+            //Front right
+            new SwerveModuleConfig(
+                new SwerveMotorConfig(2, driveMotorConfig),
+                new SwerveMotorConfig(3, angleMotorConfig),
+                new CTREEncoder(1, encoderConfig), canCoder2Offset, wheelDiameter * Math.PI,
+                new Translation2d(length/2 - swervemoduleDistXOffset, width/2 - swervemoduleDistYOffset)),
+            
+            //Back left
+            new SwerveModuleConfig(
+                new SwerveMotorConfig(4, driveMotorConfig),
+                new SwerveMotorConfig(5, angleMotorConfig),
+                new CTREEncoder(2, encoderConfig), canCoder3Offset, wheelDiameter * Math.PI,
+                new Translation2d(-length/2 - swervemoduleDistXOffset, -width/2 - swervemoduleDistYOffset)),
+
+            //Back right
+            new SwerveModuleConfig(
+                new SwerveMotorConfig(6, driveMotorConfig),
+                new SwerveMotorConfig(7, angleMotorConfig),
+                new CTREEncoder(3, encoderConfig), canCoder0Offset, wheelDiameter * Math.PI,
+                new Translation2d(-length/2 - swervemoduleDistXOffset, width/2 - swervemoduleDistYOffset)),
+        };
+
+
+        GenericSwerveModule[] moduleTypes;
+        if(isSim){
+            drivePID.setPID(1, 0, 0);
+            anglePID.setPID(50, 0, 0);
+            moduleTypes = new GenericSwerveModule[]{
+                new SimSwerveModule(moduleConstants[0]),
+                new SimSwerveModule(moduleConstants[1]),
+                new SimSwerveModule(moduleConstants[2]),
+                new SimSwerveModule(moduleConstants[3]),
+            };
+        }else{
+            moduleTypes = new GenericSwerveModule[]{
+                new TalonFXSwerveModule(moduleConstants[0]),
+                new TalonFXSwerveModule(moduleConstants[1]),
+                new TalonFXSwerveModule(moduleConstants[2]),
+                new TalonFXSwerveModule(moduleConstants[3])
+            };
+        }
+        
+        return new DrivebaseConfig(moduleTypes, moduleConstants, width, length, wheelDiameter, 0);
     }
 
     /**
