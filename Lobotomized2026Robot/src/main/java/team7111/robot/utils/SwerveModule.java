@@ -25,7 +25,6 @@ public class SwerveModule {
         // System.out.println("Angle: " + state.angle.getRadians() + "Mod #: " + moduleNumber);
 
         SmartDashboard.putNumber("wanted drive velocity", state.speedMetersPerSecond);
-        state.optimize(getAngle());
 
         if (isOpenLoop) {
             module.setOpenDriveState(state);

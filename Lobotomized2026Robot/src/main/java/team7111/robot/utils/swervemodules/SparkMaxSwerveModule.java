@@ -1,12 +1,12 @@
 package team7111.robot.utils.swervemodules;
 
 import com.revrobotics.RelativeEncoder;
-import com.revrobotics.spark.SparkBase.PersistMode;
-import com.revrobotics.spark.SparkBase.ResetMode;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.SparkBaseConfig;
+import com.revrobotics.ResetMode;
+import com.revrobotics.PersistMode;
 
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.controller.SimpleMotorFeedforward;
@@ -32,6 +32,7 @@ public class SparkMaxSwerveModule implements GenericSwerveModule {
     private double driveGearRatio;
     private PIDController altDrivePID;
 
+    
     private SparkMax angleMotor;
     private SparkBaseConfig angleMotorConfig;
     private RelativeEncoder angleEncoder;
@@ -94,15 +95,12 @@ public class SparkMaxSwerveModule implements GenericSwerveModule {
     @Override
     public void setOpenDriveState(SwerveModuleState state) {
         double speed = state.speedMetersPerSecond / SwerveConstants.maxDriveVelocity;
-        drivePID.setReference(speed, SparkMax.ControlType.kDutyCycle);
+        drivePID.setSetpoint(speed, SparkMax.ControlType.kDutyCycle);
     }
 
     @Override
     public void setClosedDriveState(SwerveModuleState state) {
         double speedRPM = (state.speedMetersPerSecond * driveGearRatio * 60.0) / SwerveConstants.wheelCircumference;
-        SmartDashboard.putNumber("converted velocity (RPM)", speedRPM);
-        SmartDashboard.putNumber("received state", state.speedMetersPerSecond);
-        SmartDashboard.putNumber("reconverted state", speedRPM * SwerveConstants.wheelCircumference / (60.0 * driveGearRatio));
         driveMotor.setVoltage(altDrivePID.calculate(getDriveVelocity(), speedRPM/2));
         //drivePID.setReference(speedRPM, SparkMax.ControlType.kVelocity, ClosedLoopSlot.kSlot0, driveFeedforward.calculate(speedRPM));
     }
@@ -121,7 +119,7 @@ public class SparkMaxSwerveModule implements GenericSwerveModule {
 
     @Override
     public void setAngle(Rotation2d angle){
-        anglePID.setReference(angle.getRotations() * angleGearRatio, SparkMax.ControlType.kPosition);
+        anglePID.setSetpoint(angle.getRotations() * angleGearRatio, SparkMax.ControlType.kPosition);
     }
 
     @Override
@@ -141,7 +139,8 @@ public class SparkMaxSwerveModule implements GenericSwerveModule {
 
     @Override
     public void zeroWheels(){
-        angleEncoder.setPosition(Units.degreesToRotations(((encoder.getPosition().getDegrees()) - encoderOffsetDegrees))*angleGearRatio);
+        Rotation2d absoluteAngle = encoder.getPosition().minus(Rotation2d.fromDegrees(encoderOffsetDegrees));
+        angleEncoder.setPosition(absoluteAngle.getRotations() * angleGearRatio);
     }
 
     public void configure(){
@@ -154,7 +153,7 @@ public class SparkMaxSwerveModule implements GenericSwerveModule {
         angleMotorConfig.closedLoop.positionWrappingInputRange(-0.5 * angleGearRatio, 0.5 * angleGearRatio);
 
         if(useDriveMotor)
-            driveMotor.configure(driveMotorConfig, ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
+            driveMotor.configure(driveMotorConfig, ResetMode.kResetSafeParameters , PersistMode.kNoPersistParameters);
         if(useAngleMotor)
             angleMotor.configure(angleMotorConfig, ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
     }
