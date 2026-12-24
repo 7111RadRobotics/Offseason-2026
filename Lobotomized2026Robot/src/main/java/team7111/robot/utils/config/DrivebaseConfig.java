@@ -264,16 +264,16 @@ public class DrivebaseConfig {
 
         double canCoder1Offset = isSim
             ? 0
-            : -49.92;
+            : -77.16;
         double canCoder2Offset = isSim
             ? 0
-            : 101.9;
+            : 85.51;
         double canCoder3Offset = isSim
             ? 0
-            : 35.06;
+            : 132.36;
         double canCoder4Offset = isSim
             ? 0
-            : -96.15;
+            : -140.80;
 
         SwerveModuleConfig[] moduleConstants = new SwerveModuleConfig[]{
 
@@ -281,28 +281,28 @@ public class DrivebaseConfig {
             new SwerveModuleConfig(
                 new SwerveMotorConfig(2, driveMotorConfig), 
                 new SwerveMotorConfig(2, angleMotorConfig), 
-                new CTREEncoder(2, encoderConfig), canCoder2Offset, wheelDiameter * Math.PI,
+                new CTREEncoder(2, encoderConfig), canCoder1Offset, wheelDiameter * Math.PI,
                 new Translation2d(length/2 - swervemoduleDistXOffset, -width/2 - swervemoduleDistYOffset)),
 
             // Front right
             new SwerveModuleConfig(
                 new SwerveMotorConfig(4, driveMotorConfig),
                 new SwerveMotorConfig(4, angleMotorConfig),
-                new CTREEncoder(4, encoderConfig), canCoder4Offset, wheelDiameter * Math.PI,
+                new CTREEncoder(4, encoderConfig), canCoder2Offset, wheelDiameter * Math.PI,
                 new Translation2d(length/2 - swervemoduleDistXOffset, width/2 - swervemoduleDistYOffset)),
             
             // Back left
             new SwerveModuleConfig(
                 new SwerveMotorConfig(1, driveMotorConfig), 
                 new SwerveMotorConfig(1, angleMotorConfig), 
-                new CTREEncoder(1, encoderConfig), canCoder1Offset, wheelDiameter * Math.PI,
+                new CTREEncoder(1, encoderConfig), canCoder3Offset, wheelDiameter * Math.PI,
                 new Translation2d(-length/2 - swervemoduleDistXOffset, -width/2 - swervemoduleDistYOffset)),
 
             //Back right
             new SwerveModuleConfig(
                 new SwerveMotorConfig(3, driveMotorConfig), 
                 new SwerveMotorConfig(3, angleMotorConfig), 
-                new CTREEncoder(3, encoderConfig), canCoder3Offset, wheelDiameter * Math.PI,
+                new CTREEncoder(3, encoderConfig), canCoder4Offset, wheelDiameter * Math.PI,
                 new Translation2d(-length/2 - swervemoduleDistXOffset, width/2 - swervemoduleDistYOffset)),
         };
 
